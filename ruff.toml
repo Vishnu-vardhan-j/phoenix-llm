@@ -1,0 +1,3 @@
+# FastAPI requires Depends(...) in argument defaults; B008 is not applicable here.
+[lint]
+ignore = ["B008"]

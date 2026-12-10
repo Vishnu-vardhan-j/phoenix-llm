@@ -84,6 +84,12 @@ def test_every_validated_record_has_provenance(dataset: dict, config: dict) -> N
             assert record["content_sha256"] == content_hash(record)
 
 
+def test_record_level_source_url_is_preserved(dataset: dict) -> None:
+    records = [record for group in dataset.values() for record in group]
+    pubmed = next(record for record in records if record["source_id"] == "qiaojin/PubMedQA")
+    assert pubmed["source_url"] == "https://pubmed.ncbi.nlm.nih.gov/21645374/"
+
+
 def test_synthetic_fixtures_are_labeled_synthetic() -> None:
     records = load_raw(FIXTURES)
     assert records, "fixtures missing"

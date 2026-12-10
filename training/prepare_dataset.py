@@ -231,7 +231,7 @@ def build_dataset(
         cleaned.update(
             {
                 "license": source["license"],
-                "source_url": source.get("url"),
+                "source_url": record.get("source_url") or source.get("url"),
                 "content_sha256": digest,
                 "dataset_version": config["version"],
             }

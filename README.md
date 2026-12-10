@@ -4,7 +4,7 @@
 
 > **Safety notice:** This is clinical *decision support*, not a doctor. The system never claims a definitive diagnosis and never independently prescribes medication. All outputs carry sources, uncertainty, limitations, and a recommendation to consult a qualified professional. No clinical validation is claimed.
 
-## Current status (Phase 0–3 + Phase 4 skeleton complete)
+## Current status (Phase 0–4 + Phase 5–6 complete)
 
 - ✅ Hardware assessment and honest capability report (`docs/model_selection.md`)
 - ✅ Base model selection with verified license record
@@ -13,8 +13,12 @@
 - ✅ Real public-data ingestion: 5,000 records from MedMCQA / MedQA / PubMedQA into a 4,000 / 500 / 500 split
 - ✅ Phase 4 skeleton: typed response envelope, prompt templates, swappable generation engine, chunking, embeddings, FAISS retriever, document registry
 - ✅ Real CPU inference smoke test passed (3.89 output tok/s, 0.6B fp32; insufficient-sources fallback correctly triggered)
-- ✅ 23 automated tests passing; Ruff clean
-- ⬜ Safety gates, FastAPI endpoints, full RAG orchestration, evaluation framework, SFT, deployment
+- ✅ Safety input/output gates (emergency, refusal, citation and fallback paths tested)
+- ✅ FastAPI service: 14 versioned endpoints, bearer auth, PHI-safe errors, typed envelope
+- ✅ Working FAISS RAG index from 200 real PubMedQA abstracts (train split only)
+- ✅ End-to-end smoke test: retrieval → CPU generation → cited answer with PubMed links
+- ✅ 40 automated tests passing; Ruff clean
+- ⬜ Formal evaluation framework, Tamil corpus, SFT, deployment
 
 **There is no trained PHOENIX LLM model yet.** The served configuration will be `base model + RAG + safety` until an actual QLoRA run completes and passes evaluation.
 
@@ -39,6 +43,15 @@ py -m venv .venv
 # Phase 3: fetch real, license-verified public datasets (uses .venv-ml)
 .\.venv-ml\Scripts\python.exe -m training.fetch_public_data --max-per-source 2000
 .\.venv-ml\Scripts\python.exe -m training.prepare_dataset --config configs/training_config.yaml --raw data/raw --out data/validated
+
+# Phase 4+: build the RAG index from the train split only
+.\.venv-ml\Scripts\python.exe -m rag.ingestion --limit 200
+
+# Phase 6: run the API (set PHOENIX_LLM_INTERNAL_TOKEN in .env first)
+.\.venv-ml\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+# Full ML test suite (includes API integration tests)
+.\.venv-ml\Scripts\python.exe -m pytest -q
 ```
 
 `--max-per-source` produces a deterministic subset for the pilot; the default is
@@ -46,7 +59,7 @@ py -m venv .venv
 are written to `data/evaluation/` and are never passed to the training pipeline.
 `data/raw/INGESTION_REPORT.json` records source IDs, licenses, row counts and SHA256 hashes.
 
-Install Git separately (not present on this machine) before Phase 3. Heavy ML dependencies and the pinned Python 3.12 environment are deferred to Phase 4 — see `requirements-cpu.txt`.
+Git for Windows is installed portably under `%LOCALAPPDATA%\Temp\opencode\mingit64\cmd` (SHA-256 verified). The pinned Python 3.12 ML environment is `.venv-ml`; see `requirements-cpu.txt`. API conventions are documented in `docs/api/conventions.md`.
 
 ## Folder structure
 
