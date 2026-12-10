@@ -23,6 +23,8 @@ model/base_model/*
 model/fine_tuned/*
 model/tokenizer/*
 model/checkpoints/*
+model/index/*
+!model/index/.gitkeep
 !model/base_model/.gitkeep
 !model/fine_tuned/.gitkeep
 !model/tokenizer/.gitkeep
