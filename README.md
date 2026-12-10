@@ -4,7 +4,7 @@
 
 > **Safety notice:** This is clinical *decision support*, not a doctor. The system never claims a definitive diagnosis and never independently prescribes medication. All outputs carry sources, uncertainty, limitations, and a recommendation to consult a qualified professional. No clinical validation is claimed.
 
-## Current status (Phase 0–8 + deployment scaffolding)
+## Current status (Phase 0–9 preparation)
 
 - ✅ Hardware assessment and honest capability report (`docs/model_selection.md`)
 - ✅ Base model selection with verified license record
@@ -21,8 +21,9 @@
 - ✅ Evaluation framework with real MedQA test measurements (`docs/evaluation/results.md`)
 - ✅ Human-reviewed Tamil ingestion path (no Tamil data exists; status experimental)
 - ✅ Docker/compose scaffolding, platform integration contract, production-readiness review — untested locally (Docker absent)
-- ✅ 47 automated tests passing; Ruff clean
-- ⬜ Curated clinical knowledge base, expert-reviewed gold set, Tamil evaluation, SFT, verified deployment
+- ✅ QLoRA pilot prepared (real training/merge code + Colab notebook), **not executed** — see `docs/training/qlora_pilot.md`
+- ✅ 52 automated tests passing; Ruff clean
+- ⬜ Curated clinical knowledge base, expert-reviewed gold set, Tamil evaluation, actual SFT run, verified deployment
 
 **There is no trained PHOENIX LLM model yet.** The served configuration will be `base model + RAG + safety` until an actual QLoRA run completes and passes evaluation.
 
@@ -65,6 +66,10 @@ py -m venv .venv
 
 # Deployment scaffolding (requires Docker on the target host)
 docker compose -f deployment/docker-compose.yml up --build
+
+# QLoRA pilot: validate plan without a GPU, then run on a CUDA host/Colab
+.\.venv-ml\Scripts\python.exe -m training.finetune --dry-run
+# CUDA only: python -m training.finetune --max-records 2000
 ```
 
 `--max-per-source` produces a deterministic subset for the pilot; the default is

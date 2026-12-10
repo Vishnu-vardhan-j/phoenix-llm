@@ -19,7 +19,7 @@ Date: 2026-12-10. Status: **not production ready**.
 | Backups | ❌ | Indexes are rebuildable; no backup policy |
 | Dependency security | ⚠️ | `diskcache` transitive CVE documented; local cache must stay trusted |
 | Retrieval evaluation | ⚠️ | Uncalibrated scores; no relevance labels or reranker |
-| Tests | ✅ | 47 automated tests, Ruff clean at time of writing |
+| Tests | ✅ | 52 automated tests, Ruff clean at time of writing |
 
 ## Gates before any real deployment
 

@@ -29,13 +29,24 @@ limits:
   max_input_chars: 16000
   max_output_chars: 8000
 
-# SFT settings are intentionally empty until a cloud GPU is approved.
+# QLoRA pilot. Prepared but NOT executed on this machine.
 sft:
   status: not_started
   method: qlora
-  base_model_id: Qwen/Qwen3.5-4B
-  lora_r: null
-  lora_alpha: null
-  learning_rate: null
-  epochs: null
-  notes: "Pilot must run on cloud GPU (16 GB minimum). No local training."
+  base_model_id: Qwen/Qwen3-0.6B
+  dataset_version: v0.1.0
+  train_file: data/validated/v0.1.0/train.jsonl
+  max_seq_len: 1024
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 0.0002
+  epochs: 1
+  per_device_batch_size: 1
+  gradient_accumulation_steps: 8
+  optimizer: paged_adamw_8bit
+  compute_dtype: float16   # T4 has no bf16; use bf16 only on Ampere+
+  quant_type: nf4
+  output_dir: model/checkpoints/qwen3-0.6b-qlora-pilot
+  notes: "Requires a CUDA GPU (T4 16 GB minimum). Prepared, not run. Never claim training until run_report.json exists."

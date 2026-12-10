@@ -19,7 +19,11 @@ class Settings(BaseModel):
     )
     policy_path: Path = Path("configs/safety_policy.yaml")
     model_registry_path: Path = Path("model/registry.yaml")
-    model_dir: Path = Path("model/base_model/qwen3-0.6b-hf")
+    model_dir: Path = Field(
+        default_factory=lambda: Path(
+            os.getenv("PHOENIX_LLM_MODEL_DIR", "model/base_model/qwen3-0.6b-hf")
+        )
+    )
     rag_index_path: Path = Path("model/index/faiss.index")
     rag_metadata_path: Path = Path("model/index/documents.json")
     rag_db_path: Path = Path("model/index/documents.sqlite3")

@@ -33,6 +33,14 @@ models:
     status: verified_local_ci_runtime
     notes: "Text-only checkpoint; runs via TransformersEngine on CPU. Measured 3.89-4.00 output tok/s on 2026-12-10 (single runs, 64 and 32 max tokens)."
 
+  - id: qwen3-0.6b-qlora-pilot
+    base_model_id: Qwen/Qwen3-0.6B
+    license: apache-2.0
+    type: sft
+    local_weights_present: false
+    status: planned_not_executed
+    notes: "Configured in configs/training_config.yaml; notebook notebooks/qlora_pilot.ipynb prepared. Do not serve until run_report.json, merge_report.json and an evaluation report exist."
+
   - id: phoenix-llm-sft-v1
     base_model_id: null
     license: null

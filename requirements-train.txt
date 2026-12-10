@@ -1,0 +1,10 @@
+# CUDA GPU only (Colab T4 / A10G / RTX 4090). Never install on the CPU workstation.
+# bitsandbytes 4-bit requires CUDA; CPU QLoRA is not supported.
+transformers>=4.49
+datasets>=3.2
+peft>=0.14
+trl>=0.16
+accelerate>=1.3
+bitsandbytes>=0.44
+safetensors>=0.5
+torch>=2.2
