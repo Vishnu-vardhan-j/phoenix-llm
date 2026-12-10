@@ -1,0 +1,26 @@
+# Retrieval-augmented generation configuration (implemented in Phase 4).
+embedding:
+  model_id: intfloat/multilingual-e5-small
+  license: mit
+  languages: [en, ta]
+  normalized_embeddings: true
+
+chunking:
+  strategy: recursive_by_headings
+  target_tokens: 400
+  overlap_tokens: 60
+
+retrieval:
+  top_k: 6
+  score_threshold: 0.35   # below this -> "insufficient sources" response
+  metadata_filters: [language, source_type, version, last_verified]
+
+index:
+  backend: faiss_cpu
+  path: ./model/index/faiss.index
+  metadata_db: ./model/index/documents.sqlite3
+
+citation:
+  required_for_factual_claims: true
+  resolve_to_document_registry: true
+  forbidden: ["fabricated URL", "unverifiable source id"]

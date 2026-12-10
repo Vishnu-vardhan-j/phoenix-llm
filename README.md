@@ -1,0 +1,63 @@
+# PHOENIX LLM
+
+**PHOENIX Healthcare Intelligence Language Model** — the language intelligence layer of the PHOENIX healthcare platform.
+
+> **Safety notice:** This is clinical *decision support*, not a doctor. The system never claims a definitive diagnosis and never independently prescribes medication. All outputs carry sources, uncertainty, limitations, and a recommendation to consult a qualified professional. No clinical validation is claimed.
+
+## Current status (Phase 0–3 + Phase 4 skeleton complete)
+
+- ✅ Hardware assessment and honest capability report (`docs/model_selection.md`)
+- ✅ Base model selection with verified license record
+- ✅ License manifest and sourcing policy (`data/LICENSE_MANIFEST.yaml`)
+- ✅ Deterministic dataset pipeline: license gate, dedup, privacy screen, group splits, versioning
+- ✅ Real public-data ingestion: 5,000 records from MedMCQA / MedQA / PubMedQA into a 4,000 / 500 / 500 split
+- ✅ Phase 4 skeleton: typed response envelope, prompt templates, swappable generation engine, chunking, embeddings, FAISS retriever, document registry
+- ✅ 23 automated tests passing; Ruff clean
+- ⬜ Safety gates, FastAPI endpoints, full RAG orchestration, evaluation framework, SFT, deployment
+
+**There is no trained PHOENIX LLM model yet.** The served configuration will be `base model + RAG + safety` until an actual QLoRA run completes and passes evaluation.
+
+## Hardware reality
+
+This workstation is CPU-only (i5-13500, 16 GB RAM, ~8 GB free, no GPU). Local fine-tuning is not feasible. Quantized 0.6B–4B inference and CPU RAG are. SFT requires a cloud GPU.
+
+## Commands (explained)
+
+```powershell
+# From the repository root. Python 3.14 is already installed; 'py' selects it.
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+
+# Run the test suite (must be green before any next phase)
+.\.venv\Scripts\python.exe -m pytest -q
+
+# Build a validated dataset from raw JSONL files
+.\.venv\Scripts\python.exe -m training.prepare_dataset --config configs/training_config.yaml --raw data/raw --out data/validated
+
+# Phase 3: fetch real, license-verified public datasets (uses .venv-ml)
+.\.venv-ml\Scripts\python.exe -m training.fetch_public_data --max-per-source 2000
+.\.venv-ml\Scripts\python.exe -m training.prepare_dataset --config configs/training_config.yaml --raw data/raw --out data/validated
+```
+
+`--max-per-source` produces a deterministic subset for the pilot; the default is
+20,000 for MedMCQA, 8,000 for MedQA and 2,000 for PubMedQA. Official test splits
+are written to `data/evaluation/` and are never passed to the training pipeline.
+`data/raw/INGESTION_REPORT.json` records source IDs, licenses, row counts and SHA256 hashes.
+
+Install Git separately (not present on this machine) before Phase 3. Heavy ML dependencies and the pinned Python 3.12 environment are deferred to Phase 4 — see `requirements-cpu.txt`.
+
+## Folder structure
+
+`configs/` · `data/` · `datasets/` · `model/` · `training/` · `rag/` · `inference/` · `safety/` · `backend/` · `evaluation/` · `tests/` · `deployment/` · `docs/`
+
+Empty directories keep `.gitkeep` files. Weights, raw data, and `.env` are gitignored.
+
+## Validation before moving to Phase 3
+
+1. `pytest -q` passes.
+2. Pipeline excludes unknown-license sources.
+3. Dedup removes exact duplicates.
+4. Privacy screen masks test identifiers.
+5. No source document or content hash appears in two splits.
+6. Every validated record has full provenance.

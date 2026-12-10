@@ -1,0 +1,37 @@
+# Serving configuration. No weights are downloaded by this file.
+serving:
+  engine: llama_cpp        # local CPU engine; swappable with hf / vllm later
+  model_id: Qwen/Qwen3.5-4B
+  quant: Q4_K_M
+  model_file: null         # set after approved download; never commit weights
+  context_length: 4096
+  max_new_tokens: 768
+  temperature: 0.2
+  top_p: 0.9
+  device: cpu
+  threads: 10
+
+ci_model:
+  model_id: Qwen/Qwen3.5-0.8B
+  quant: Q4_K_M
+  purpose: "smoke tests only, not production output"
+
+candidates:
+  - id: Qwen/Qwen3.5-4B
+    license: apache-2.0
+    status: recommended_primary
+    verified_on: 2026-12-10
+  - id: Qwen/Qwen3.5-2B
+    license: apache-2.0
+    status: fallback
+    verified_on: 2026-12-10
+  - id: microsoft/Phi-4-mini-instruct
+    license: mit
+    status: comparison_candidate
+    note: "Language list does not include Tamil"
+    verified_on: 2026-12-10
+  - id: BioMistral/BioMistral-7B
+    license: apache-2.0
+    status: research_reference
+    note: "Domain-specific; CPU inference too slow for serving"
+    verified_on: 2026-12-10

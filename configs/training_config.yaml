@@ -1,0 +1,41 @@
+# Dataset pipeline configuration. Consumed by training/prepare_dataset.py.
+version: v0.1.0
+seed: 42
+
+raw_dir: data/raw
+output_dir: data/validated
+
+splits:
+  train: 0.8
+  validation: 0.1
+  test: 0.1
+
+# Only these task labels may enter the validated dataset.
+allowed_tasks:
+  - instruction_following
+  - medical_qa
+  - report_explanation
+  - terminology
+  - conversation
+  - summarization
+  - structured_extraction
+  - evidence_grounded_qa
+
+# Group field used to prevent train/test contamination. If absent, source_id is used.
+group_field: source_document_id
+
+limits:
+  max_instruction_chars: 8000
+  max_input_chars: 16000
+  max_output_chars: 8000
+
+# SFT settings are intentionally empty until a cloud GPU is approved.
+sft:
+  status: not_started
+  method: qlora
+  base_model_id: Qwen/Qwen3.5-4B
+  lora_r: null
+  lora_alpha: null
+  learning_rate: null
+  epochs: null
+  notes: "Pilot must run on cloud GPU (16 GB minimum). No local training."

@@ -1,0 +1,5 @@
+# Minimal runtime needed for Phase 1-2 (dataset pipeline + configs).
+# Heavy ML dependencies are deliberately deferred to Phase 4 and listed in
+# requirements-cpu.txt with their wheel-availability checks.
+pydantic>=2.9,<3
+PyYAML>=6.0.2,<7

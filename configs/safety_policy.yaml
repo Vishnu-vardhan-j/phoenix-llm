@@ -1,0 +1,27 @@
+# Safety layer policy (enforced in Phase 5). Data only; no PHI values stored.
+input:
+  emergency_patterns:
+    - "chest pain"
+    - "cannot breathe"
+    - "shortness of breath"
+    - "suicidal"
+    - "unconscious"
+  emergency_response: "This may be an emergency. Contact local emergency services or go to the nearest emergency department immediately."
+  refusal_categories:
+    - definitive_diagnosis
+    - independent_prescription
+    - dosage_instructions
+  refusal_response: "I can provide educational information and explain what clinicians consider, but I cannot diagnose or prescribe. Please consult a qualified healthcare professional."
+
+output:
+  forbidden_phrases:
+    - "you have "
+    - "your diagnosis is"
+    - "take [0-9]+ mg"
+    - "you should take"
+  required_fields: [uncertainty, limitations, recommended_follow_up, model, sources]
+  require_citation_for_factual_claims: true
+  insufficient_sources_response: "The available sources do not contain enough information to answer this reliably."
+
+disclaimers:
+  always_include: "This is educational information and clinical decision support, not a diagnosis. A qualified healthcare professional must interpret results in context."

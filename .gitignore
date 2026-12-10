@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-ml/
+venv/
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Data & models (never commit raw medical text or weights)
+data/raw/*
+data/processed/*
+data/validated/*
+data/evaluation/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/validated/.gitkeep
+!data/evaluation/.gitkeep
+model/base_model/*
+model/fine_tuned/*
+model/tokenizer/*
+model/checkpoints/*
+!model/base_model/.gitkeep
+!model/fine_tuned/.gitkeep
+!model/tokenizer/.gitkeep
+!model/checkpoints/.gitkeep
+
+# Local config / secrets
+.env
+*.env
+!*.env.example
+
+# Reports, logs, OS
+evaluation/reports/*
+!evaluation/reports/.gitkeep
+*.log
+Thumbs.db

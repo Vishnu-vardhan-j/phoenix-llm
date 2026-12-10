@@ -1,0 +1,21 @@
+# PHASE 4+ ONLY — do not install yet.
+# This machine has Python 3.14 and NO GPU. Verify wheel availability for the
+# pinned Python before installing. Preferred approach for ML phases:
+#   py -m pip install uv
+#   uv python install 3.12
+#   uv venv --python 3.12 .venv-ml
+#
+# Install the CPU-only torch wheel FIRST to avoid ~2 GB of unused CUDA wheels:
+#   .venv-ml\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+#
+# Then install the rest (exact pins recorded after the Phase 4 verification):
+transformers>=4.49
+datasets>=3.2
+sentence-transformers>=3.4
+faiss-cpu>=1.10
+llama-cpp-python>=0.3
+accelerate>=1.3
+peft>=0.14
+trl>=0.16
+safetensors>=0.5
+numpy>=1.26,<3
