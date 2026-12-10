@@ -15,15 +15,28 @@ models:
     base_model_id: Qwen/Qwen3.5-0.8B
     license: apache-2.0
     type: base
-    quant: Q4_K_M
-    local_weights_present: false
-    status: planned
-    notes: "CI/smoke test only."
+    quant: Q4_0
+    model_file: model/base_model/Qwen3.5-0.8B-Q4_0.gguf
+    sha256: 57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf
+    local_weights_present: true
+    status: verified_but_incompatible_on_this_cpu
+    notes: "SHA-256 verified from ggml-org/Qwen3.5-0.8B-GGUF. Prebuilt llama-cpp-python raises illegal-instruction error on i5-13500; usable on compatible hardware only."
+
+  - id: qwen3-0.6b-hf
+    base_model_id: Qwen/Qwen3-0.6B
+    license: apache-2.0
+    type: base
+    quant: none (float32)
+    model_dir: model/base_model/qwen3-0.6b-hf
+    safetensors_sha256: f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b
+    local_weights_present: true
+    status: verified_local_ci_runtime
+    notes: "Text-only checkpoint; runs via TransformersEngine on CPU. Measured 3.89-4.00 output tok/s on 2026-12-10 (single runs, 64 and 32 max tokens)."
 
   - id: phoenix-llm-sft-v1
     base_model_id: null
     license: null
-    type: sft not_started
+    type: sft
     quant: null
     local_weights_present: false
     status: not_started

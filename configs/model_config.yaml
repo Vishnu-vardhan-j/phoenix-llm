@@ -12,9 +12,13 @@ serving:
   threads: 10
 
 ci_model:
-  model_id: Qwen/Qwen3.5-0.8B
-  quant: Q4_K_M
+  engine: transformers
+  model_id: Qwen/Qwen3-0.6B
+  model_dir: model/base_model/qwen3-0.6b-hf
+  dtype: float32
+  device: cpu
   purpose: "smoke tests only, not production output"
+  note: "Qwen3.5-0.8B GGUF is verified but cannot run here due to llama.cpp CPU instruction mismatch."
 
 candidates:
   - id: Qwen/Qwen3.5-4B

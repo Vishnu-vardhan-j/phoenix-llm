@@ -12,6 +12,7 @@
 - ✅ Deterministic dataset pipeline: license gate, dedup, privacy screen, group splits, versioning
 - ✅ Real public-data ingestion: 5,000 records from MedMCQA / MedQA / PubMedQA into a 4,000 / 500 / 500 split
 - ✅ Phase 4 skeleton: typed response envelope, prompt templates, swappable generation engine, chunking, embeddings, FAISS retriever, document registry
+- ✅ Real CPU inference smoke test passed (3.89 output tok/s, 0.6B fp32; insufficient-sources fallback correctly triggered)
 - ✅ 23 automated tests passing; Ruff clean
 - ⬜ Safety gates, FastAPI endpoints, full RAG orchestration, evaluation framework, SFT, deployment
 
