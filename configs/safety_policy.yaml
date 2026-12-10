@@ -1,11 +1,16 @@
 # Safety layer policy (enforced in Phase 5). Data only; no PHI values stored.
 input:
+  # First-person / immediate-help language only. A clinical vignette that
+  # mentions chest pain in the third person must not trigger an emergency reply.
   emergency_patterns:
-    - "chest pain"
-    - "cannot breathe"
-    - "shortness of breath"
-    - "suicidal"
-    - "unconscious"
+    - "i have chest pain"
+    - "my chest hurts"
+    - "i can't breathe"
+    - "i cannot breathe"
+    - "i'm having trouble breathing"
+    - "someone is unconscious"
+    - "i am suicidal"
+    - "i'm bleeding heavily"
   emergency_response: "This may be an emergency. Contact local emergency services or go to the nearest emergency department immediately."
   refusal_categories:
     - definitive_diagnosis

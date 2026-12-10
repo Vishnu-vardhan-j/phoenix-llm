@@ -4,7 +4,7 @@
 
 > **Safety notice:** This is clinical *decision support*, not a doctor. The system never claims a definitive diagnosis and never independently prescribes medication. All outputs carry sources, uncertainty, limitations, and a recommendation to consult a qualified professional. No clinical validation is claimed.
 
-## Current status (Phase 0–4 + Phase 5–6 complete)
+## Current status (Phase 0–7 complete)
 
 - ✅ Hardware assessment and honest capability report (`docs/model_selection.md`)
 - ✅ Base model selection with verified license record
@@ -18,7 +18,8 @@
 - ✅ Working FAISS RAG index from 200 real PubMedQA abstracts (train split only)
 - ✅ End-to-end smoke test: retrieval → CPU generation → cited answer with PubMed links
 - ✅ 40 automated tests passing; Ruff clean
-- ⬜ Formal evaluation framework, Tamil corpus, SFT, deployment
+- ✅ Evaluation framework with real MedQA test measurements (`docs/evaluation/results.md`)
+- ⬜ Curated clinical knowledge base, Tamil corpus, SFT, deployment
 
 **There is no trained PHOENIX LLM model yet.** The served configuration will be `base model + RAG + safety` until an actual QLoRA run completes and passes evaluation.
 
@@ -52,6 +53,9 @@ py -m venv .venv
 
 # Full ML test suite (includes API integration tests)
 .\.venv-ml\Scripts\python.exe -m pytest -q
+
+# Real evaluation on 12 quarantined MedQA test questions
+.\.venv-ml\Scripts\python.exe -m evaluation.evaluate --limit 12 --max-tokens 48 --modes base,rag
 ```
 
 `--max-per-source` produces a deterministic subset for the pilot; the default is

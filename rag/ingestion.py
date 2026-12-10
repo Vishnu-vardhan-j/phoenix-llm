@@ -28,6 +28,7 @@ def build_index(
     model_id: str,
     cache_dir: str | Path | None = None,
     limit: int | None = None,
+    include_answer: bool = False,
 ) -> dict[str, Any]:
     embedder = E5Embedder(model_id, cache_dir=cache_dir)
     retriever: FAISSRetriever | None = None
@@ -45,7 +46,10 @@ def build_index(
             if record.get("source_id") != source_id:
                 continue
             documents += 1
-            for chunk in chunk_text(record.get("input", "")):
+            text = record.get("input", "")
+            if include_answer and record.get("output"):
+                text += f"\n\nAnswer: {record['output']}"
+            for chunk in chunk_text(text):
                 total_chunks += 1
                 vectors.append(embedder.embed_passages([chunk.text])[0])
                 metadata.append(
@@ -104,6 +108,11 @@ def main() -> int:
     parser.add_argument("--model", default="intfloat/multilingual-e5-small")
     parser.add_argument("--cache-dir", default=".cache/huggingface")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument(
+        "--include-answer",
+        action="store_true",
+        help="Index the training answer alongside the question (evaluation KB only; never test data).",
+    )
     args = parser.parse_args()
 
     report = build_index(
@@ -115,6 +124,7 @@ def main() -> int:
         args.model,
         cache_dir=args.cache_dir,
         limit=args.limit,
+        include_answer=args.include_answer,
     )
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0

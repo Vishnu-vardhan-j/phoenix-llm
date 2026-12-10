@@ -81,7 +81,12 @@ def finalize_response(
     if not already_validated and (assessment.unsafe or fallback_without_sources):
         flags.append("answer_overridden_by_safety")
 
-    if sources and not CITATION.search(answer) and not flags:
+    if (
+        sources
+        and fallback not in answer
+        and not CITATION.search(answer)
+        and not flags
+    ):
         markers = " ".join(f"[{source.id}]" for source in sources)
         answer = f"{answer}\n\nSources used: {markers}"
 
