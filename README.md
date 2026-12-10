@@ -4,7 +4,7 @@
 
 > **Safety notice:** This is clinical *decision support*, not a doctor. The system never claims a definitive diagnosis and never independently prescribes medication. All outputs carry sources, uncertainty, limitations, and a recommendation to consult a qualified professional. No clinical validation is claimed.
 
-## Current status (Phase 0–7 complete)
+## Current status (Phase 0–8 + deployment scaffolding)
 
 - ✅ Hardware assessment and honest capability report (`docs/model_selection.md`)
 - ✅ Base model selection with verified license record
@@ -19,7 +19,10 @@
 - ✅ End-to-end smoke test: retrieval → CPU generation → cited answer with PubMed links
 - ✅ 40 automated tests passing; Ruff clean
 - ✅ Evaluation framework with real MedQA test measurements (`docs/evaluation/results.md`)
-- ⬜ Curated clinical knowledge base, Tamil corpus, SFT, deployment
+- ✅ Human-reviewed Tamil ingestion path (no Tamil data exists; status experimental)
+- ✅ Docker/compose scaffolding, platform integration contract, production-readiness review — untested locally (Docker absent)
+- ✅ 47 automated tests passing; Ruff clean
+- ⬜ Curated clinical knowledge base, expert-reviewed gold set, Tamil evaluation, SFT, verified deployment
 
 **There is no trained PHOENIX LLM model yet.** The served configuration will be `base model + RAG + safety` until an actual QLoRA run completes and passes evaluation.
 
@@ -56,6 +59,12 @@ py -m venv .venv
 
 # Real evaluation on 12 quarantined MedQA test questions
 .\.venv-ml\Scripts\python.exe -m evaluation.evaluate --limit 12 --max-tokens 48 --modes base,rag
+
+# Optional: convert human-reviewed Tamil translations (no data exists by default)
+.\.venv-ml\Scripts\python.exe -m training.prepare_tamil --input datasets/tam_translated/reviewed.jsonl
+
+# Deployment scaffolding (requires Docker on the target host)
+docker compose -f deployment/docker-compose.yml up --build
 ```
 
 `--max-per-source` produces a deterministic subset for the pilot; the default is

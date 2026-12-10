@@ -1,0 +1,15 @@
+services:
+  phoenix-llm:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: dev
+      PHOENIX_LLM_INTERNAL_TOKEN: ${PHOENIX_LLM_INTERNAL_TOKEN:?set this in .env before starting}
+    volumes:
+      - ../model/base_model:/app/model/base_model:ro
+      - ../model/index:/app/model/index
+      - ../data:/app/data:ro
+    restart: unless-stopped

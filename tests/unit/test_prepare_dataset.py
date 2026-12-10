@@ -11,7 +11,6 @@ from training.prepare_dataset import (
     active_sources,
     check_leakage,
     content_hash,
-    load_raw,
     privacy_screen,
     validate_config,
     write_dataset,
@@ -91,7 +90,8 @@ def test_record_level_source_url_is_preserved(dataset: dict) -> None:
 
 
 def test_synthetic_fixtures_are_labeled_synthetic() -> None:
-    records = load_raw(FIXTURES)
+    path = FIXTURES / "sample_raw.jsonl"
+    records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert records, "fixtures missing"
     assert all(record.get("synthetic") is True for record in records)
 
