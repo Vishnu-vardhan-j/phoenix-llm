@@ -25,3 +25,20 @@ app.add_exception_handler(APIError, api_error_handler)
 app.add_exception_handler(RequestValidationError, validation_error_handler)
 app.add_exception_handler(Exception, unhandled_error_handler)
 app.include_router(api_router)
+
+
+@app.get("/", include_in_schema=False)
+def root() -> dict[str, str]:
+    return {
+        "service": "PHOENIX LLM",
+        "version": "v0.1.0",
+        "docs": "/docs",
+        "health": "/api/v1/health",
+        "api_base": "/api/v1",
+    }
+
+
+@app.get("/health", include_in_schema=False)
+def health_alias() -> dict[str, str]:
+    return {"status": "ok"}
+
