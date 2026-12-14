@@ -1,0 +1,13 @@
+PHOENIX LLM — PHOENIX Healthcare Intelligence Language Model
+Copyright 2026 PHOENIX LLM contributors
+
+This repository contains original project code licensed under the Apache
+License, Version 2.0 (see LICENSE).
+
+Model weights, generated datasets, FAISS indexes and virtual environments are
+NOT included in this repository. Third-party models, datasets and libraries
+remain under their own licenses; see THIRD_PARTY_NOTICES.md.
+
+This project is a research/prototype clinical decision-support system. It is
+not a medical device, provides no definitive diagnosis, and is not clinically
+validated.

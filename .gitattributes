@@ -1,0 +1,23 @@
+* text=auto
+
+LICENSE        text eol=lf
+NOTICE         text eol=lf
+.gitattributes text eol=lf
+
+*.py    text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.json  text eol=lf
+*.jsonl text eol=lf
+*.ipynb text eol=lf
+*.toml  text eol=lf
+*.example text eol=lf
+
+*.gguf       binary
+*.safetensors binary
+*.index      binary
+*.sqlite3    binary
+*.png        binary
+*.jpg        binary

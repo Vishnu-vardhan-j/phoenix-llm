@@ -93,3 +93,24 @@ Empty directories keep `.gitkeep` files. Weights, raw data, and `.env` are gitig
 4. Privacy screen masks test identifiers.
 5. No source document or content hash appears in two splits.
 6. Every validated record has full provenance.
+
+## Publishing to GitHub
+
+The repository is ready to publish. No model weights, datasets, indexes, caches or virtual environments are tracked; Git LFS is not required. Secrets come only from environment variables (see `.env.example`).
+
+```powershell
+git remote add origin https://github.com/<owner>/<repo>.git
+git branch -M main
+git push -u origin main
+```
+
+Before pushing, confirm the audit:
+
+```powershell
+git status --short                 # must be empty
+git ls-files | Select-String 'safetensors|\.gguf|\.venv|\.cache|model/index/'   # must be empty
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs Ruff and the test suite on push and pull request. Add repository secrets only if deployment is enabled; do not commit tokens.
+
+Licensing: project code is Apache-2.0 (`LICENSE`, `NOTICE`). Third-party model, dataset and library licenses are recorded in `THIRD_PARTY_NOTICES.md`.
